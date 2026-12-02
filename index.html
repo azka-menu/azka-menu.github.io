@@ -5,14 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو أزكى | AZKA</title>
 <meta name="theme-color" content="#082100">
-<meta name="color-scheme" content="dark">
 <link rel="icon" href="img/symbol.svg" type="image/svg+xml">
 <style>
   :root { --lime: #14C800; --lime-l: #2ECE1C; --seam: #48D439; --pine: #082100; --pine-2: #0f3305; --white: #FFFFFF; }
-  /* owner 2/12: Samsung Internet in dark mode was darkening the page itself (Lime went dark green, AZKA and the white box grey).
-     The page is already dark, so it says so: browsers then show it as it is instead of re-colouring it. */
-  :root { color-scheme: dark; }
-  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } html { background: var(--pine); } body { color: var(--white); } }
   * { box-sizing: border-box; }
   html { background: var(--pine); }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
