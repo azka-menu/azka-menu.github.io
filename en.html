@@ -4,48 +4,305 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZKA Menu | AZKA</title>
-<meta name="description" content="AZKA menu 2026: luxury healthy desserts, Amman">
-<meta property="og:title" content="AZKA Menu">
-<meta property="og:description" content="AZKA menu 2026: luxury healthy desserts, Amman">
-<meta property="og:image" content="https://azka-menu.github.io/img/en/1.png">
 <meta name="theme-color" content="#082100">
 <link rel="icon" href="img/symbol.svg" type="image/svg+xml">
 <style>
-  html { background: #082100; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: #FFFFFF; }
-  header, footer { background: #082100; }
-  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
-  header img { height: 22px; display: block; }
+  :root { --lime: #14C800; --lime-l: #2ECE1C; --seam: #48D439; --pine: #082100; --pine-2: #0f3305; --white: #FFFFFF; }
+  * { box-sizing: border-box; }
+  html { background: var(--pine); }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--pine); }
+  header .word { height: 22px; display: block; }
   .lang { display: flex; border: 1px solid rgba(255,255,255,.7); border-radius: 20px; overflow: hidden; }
-  header a { color: #FFFFFF; text-decoration: none; font-size: 15px; padding: 6px 16px; }
-  header a.on { background: #FFFFFF; color: #082100; font-weight: 600; }
-  main { max-width: 560px; margin: 0 auto; display: grid; gap: 10px; background: #082100; padding: 10px 0; }
-  main img { display: block; width: 100%; height: auto; }
-  footer { padding: 24px 18px 32px; display: grid; gap: 12px; max-width: 560px; margin: 0 auto; }
-  footer a { display: block; text-align: center; text-decoration: none; font-size: 17px; padding: 14px; border-radius: 28px; }
-  .wa { background: #14C800; color: #FFFFFF; font-weight: 600; }
-  .ln { color: #FFFFFF; border: 1px solid rgba(255,255,255,.6); }
-  .foot { background: #082100; }
+  .lang a { color: var(--white); text-decoration: none; font-size: 15px; padding: 6px 16px; }
+  .lang a.on { background: var(--white); color: var(--pine); font-weight: 600; }
+  /* cover: the identity stripes (11 equal bands, light at both edges) with a plain band carrying AZKA, as on the menu cover */
+  .cover { position: relative; height: 64vh; min-height: 380px; max-height: 620px; overflow: hidden;
+           background-color: var(--lime-l);
+           background-image: linear-gradient(90deg, var(--lime-l) 0 9.09%, var(--lime) 9.09% 18.18%, var(--lime-l) 18.18% 27.27%, var(--lime) 27.27% 36.36%, var(--lime-l) 36.36% 45.45%, var(--lime) 45.45% 54.54%, var(--lime-l) 54.54% 63.63%, var(--lime) 63.63% 72.72%, var(--lime-l) 72.72% 81.81%, var(--lime) 81.81% 90.9%, var(--lime-l) 90.9% 100%); }
+  .cover .sym { position: absolute; top: 22px; inset-inline-start: 20px; width: 40px; height: auto; }
+  .cover .band { position: absolute; left: 0; right: 0; top: 30%; height: 36%; background: var(--lime); box-shadow: 0 6px 14px rgba(8,33,0,.28);
+                 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .cover .band .word { width: 62%; max-width: 330px; height: auto; display: block; }
+  .cover .band p { margin: 0; font-size: 18px; letter-spacing: .5px; }
+  .cover .hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 13px; opacity: .9; }
+  main { max-width: 900px; margin: 0 auto; padding: 0 14px 34px; }
+  html { scroll-behavior: smooth; }
+  section, #choose { scroll-margin-top: 58px; }
+  section { padding-top: 30px; }
+  /* owner 2/12: the calmer title (white, with a thin Lime line under it), not a Lime band */
+  h2 { margin: 0 0 6px; font-size: 26px; font-weight: 500; }
+  h2::after { content: ''; display: block; height: 2px; width: 48px; background: var(--lime); margin-top: 8px; }
+  h2 { margin-bottom: 16px; }
+  section { padding-top: 34px; }
+  /* choose a category: one box like a search field; tapping it drops the list of categories, one per row */
+  #choose { padding: 26px 0 6px; position: relative; }
+  .pick { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 18px;
+          background: var(--white); color: var(--pine); border-radius: 14px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .pick .arr { font-size: 14px; transition: transform .2s; }
+  .pick[aria-expanded="true"] .arr { transform: rotate(180deg); }
+  .menu { display: none; margin-top: 8px; background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .menu.open { display: block; }
+  .menu a { display: block; padding: 14px 18px; color: var(--pine); text-decoration: none; font-size: 16px; border-top: 1px solid #e6ebe4; }
+  .menu a:first-child { border-top: 0; }
+  .menu a:active { background: #eaf9e6; }
+  header .tools { display: flex; gap: 8px; align-items: center; }
+  .top { color: var(--white); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 20px; background: var(--lime); font-weight: 600; white-space: nowrap; }
+  .hero { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; margin-bottom: 16px; cursor: zoom-in; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 22px 14px; } }
+  .grid.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 700px) { .grid.c2 { grid-template-columns: repeat(4, 1fr); } }
+  figure { margin: 0; }
+  figure button { all: unset; display: block; width: 100%; cursor: zoom-in; position: relative; }
+  .many { position: absolute; bottom: 8px; inset-inline-end: 8px; background: rgba(8,33,0,.78); font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--pine-2); }
+  figcaption { font-size: 14px; font-weight: 500; text-align: center; margin-top: 8px; line-height: 1.3; }
+  footer { max-width: 900px; margin: 0 auto; padding: 8px 14px 38px; display: grid; gap: 12px; }
+  footer a { display: block; text-align: center; text-decoration: none; font-size: 17px; padding: 14px; border-radius: 28px; color: var(--white); }
+  .wa { background: var(--lime); font-weight: 600; }
+  .ln { border: 1px solid rgba(255,255,255,.6); }
+  /* tap to enlarge */
+  .lb { position: fixed; inset: 0; z-index: 20; background: rgba(8,33,0,.97); display: none; flex-direction: column; align-items: center; justify-content: center; touch-action: pan-y; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; }
+  .lb .cap { margin-top: 14px; font-size: 18px; font-weight: 500; text-align: center; }
+  .lb .cnt { margin-top: 4px; font-size: 13px; opacity: .7; }
+  .lb button { position: absolute; background: none; border: 0; color: var(--white); font-size: 34px; line-height: 1; padding: 14px; cursor: pointer; }
+  .lb .x { top: 10px; inset-inline-start: 10px; font-size: 16px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; }
+  .lb .pv { top: 50%; transform: translateY(-50%); inset-inline-start: 0; }
+  .lb .nx { top: 50%; transform: translateY(-50%); inset-inline-end: 0; }
+
+  .grid.m2 { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+  @media (min-width: 700px) { .grid.m2 { grid-template-columns: repeat(4, 1fr); } }
+  .grid.m2.one { grid-template-columns: minmax(0, 1fr); max-width: 260px; margin: 0 auto; }
+  figcaption { font-size: 16px; margin-top: 10px; }
+  h2 small { font-size: 14px; font-weight: 400; opacity: .8; margin-inline-start: 6px; }
+  /* owner 2/12: a little closer than edge to edge (not centred tight): the size and price pull in slightly, still in columns */
+  .pr { margin: 8px auto 0; width: 84%; display: grid; gap: 2px; }
+  /* owner 2/12: size at one edge and its price at the other, so the prices line up in a column (tried centred: he preferred this) */
+  .pr div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .pr div:last-child { border-bottom: 0; }
+  .pr span { opacity: .8; }
+  .pr b { font-weight: 600; direction: ltr; white-space: nowrap; }
+  .pr b small { font-weight: 400; font-size: 11px; opacity: .8; margin-inline-start: 3px; }
+  .sizes { margin: 0 0 18px; padding: 10px 14px; border: 1px solid rgba(20,200,0,.45); border-radius: 12px; }
+  .sizes p { margin: 0 0 6px; font-size: 13.5px; opacity: .85; }
+  .sizes .pr { margin: 0; width: auto; }
+  .sizes .pr div { justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.12); padding: 3px 0; }
+  .sizes .pr div:last-child { border-bottom: 0; }
+  .sizes .pr div span::after { content: none; }
+  .pdf { border: 1px solid rgba(255,255,255,.6); }
+  .end { margin-top: 40px; padding: 44px 0 40px; background-color: var(--lime-l);
+         background-image: linear-gradient(90deg, var(--lime-l) 0 9.09%, var(--lime) 9.09% 18.18%, var(--lime-l) 18.18% 27.27%, var(--lime) 27.27% 36.36%, var(--lime-l) 36.36% 45.45%, var(--lime) 45.45% 54.54%, var(--lime-l) 54.54% 63.63%, var(--lime) 63.63% 72.72%, var(--lime-l) 72.72% 81.81%, var(--lime) 81.81% 90.9%, var(--lime-l) 90.9% 100%); }
+  .end .band { background: var(--lime); box-shadow: 0 6px 14px rgba(8,33,0,.28); padding: 34px 16px; text-align: center; font-size: 32px; font-weight: 500; margin-bottom: 30px; }
+  .end footer { padding: 0 18px; }
+  /* owner 2/12: the three buttons white with bold green words (green = brand Lime shade #0D8500 so it reads on white) */
+  .end footer a, .end footer a.wa, .end footer a.ln { background: var(--white); color: #0D8500; font-weight: 700; border: 0; box-shadow: 0 3px 8px rgba(8,33,0,.18); }
 </style>
 </head>
 <body>
 <header>
-  <img src="img/azka.svg" alt="AZKA">
-  <nav class="lang"><a href="./">عربي</a><a href="en.html" class="on">English</a></nav>
+  <img class="word" src="img/azka.svg" alt="AZKA">
+  <div class="tools"><a class="top" href="#choose">Categories ↑</a><nav class="lang"><a href="./">عربي</a><a href="en.html" class="on">English</a></nav></div>
 </header>
+<div class="cover">
+  <img class="sym" src="img/symbol.svg" alt="">
+  <div class="band"><img class="word" src="img/azka.svg" alt="AZKA"><p>Menu</p></div>
+  <div class="hint">Scroll down ↓</div>
+</div>
 <main>
-    <img src="img/en/1.png" alt="Cover" width="1124" height="2383">
-    <img src="img/en/2.png" alt="Chocolate balls, cheesecake, cake slices, muffins and cookies" width="1124" height="2383" loading="lazy">
-    <img src="img/en/3.png" alt="Mini tarts, eastern and western sweets, whole cakes" width="1124" height="2383" loading="lazy">
-    <img src="img/en/4.png" alt="Nut butters, bread and healthy snacks" width="1124" height="2383" loading="lazy">
-    <img src="img/en/5.png" alt="Natural honey and natural sweetener" width="1124" height="2383" loading="lazy">
-    <img src="img/en/6.png" alt="Honestly Made" width="1124" height="2383" loading="lazy">
+  <div id="choose">
+    <button class="pick" type="button" aria-expanded="false" aria-controls="cats"><span>Choose a category</span><span class="arr">▼</span></button>
+    <nav class="menu" id="cats">
+      <a href="#balls">Chocolate Balls</a>
+      <a href="#cheesecake">Cheesecake</a>
+      <a href="#cake">Cake Slices</a>
+      <a href="#muffin">Muffins</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#tarts">Mini Tarts</a>
+      <a href="#eastern">Eastern Sweets</a>
+      <a href="#western">Western Desserts</a>
+      <a href="#whole-cakes">Whole Cakes</a>
+      <a href="#nut-butters">Nut Butters</a>
+      <a href="#bread">Bread</a>
+      <a href="#snacks">Healthy Snacks</a>
+      <a href="#honey">Natural Honey</a>
+      <a href="#sweetener">Natural Sweetener</a>
+    </nav>
+  </div>
+  <section id="balls">
+    <h2>Chocolate Balls</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/balls-pistachio.jpg" data-name="Pistachio"><img src="img/thumb/balls-pistachio.jpg" alt="Pistachio" width="640" height="640" loading="lazy"></button><figcaption>Pistachio</figcaption><div class="pr"><div><span>9 PCS</span><b>5.95<small>JDs</small></b></div><div><span>18 PCS</span><b>10.85<small>JDs</small></b></div><div><span>36 PCS</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-hazelnut.jpg" data-name="Hazelnut"><img src="img/thumb/balls-hazelnut.jpg" alt="Hazelnut" width="640" height="640" loading="lazy"></button><figcaption>Hazelnut</figcaption><div class="pr"><div><span>9 PCS</span><b>5.95<small>JDs</small></b></div><div><span>18 PCS</span><b>10.85<small>JDs</small></b></div><div><span>36 PCS</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-pecan.jpg" data-name="Pecan"><img src="img/thumb/balls-pecan.jpg" alt="Pecan" width="640" height="640" loading="lazy"></button><figcaption>Pecan</figcaption><div class="pr"><div><span>9 PCS</span><b>5.95<small>JDs</small></b></div><div><span>18 PCS</span><b>10.85<small>JDs</small></b></div><div><span>36 PCS</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-double-chocolate.jpg" data-name="Double Chocolate"><img src="img/thumb/balls-double-chocolate.jpg" alt="Double Chocolate" width="640" height="640" loading="lazy"></button><figcaption>Double Chocolate</figcaption><div class="pr"><div><span>9 PCS</span><b>5.40<small>JDs</small></b></div><div><span>18 PCS</span><b>9.75<small>JDs</small></b></div><div><span>36 PCS</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-coconut.jpg" data-name="Coconut"><img src="img/thumb/balls-coconut.jpg" alt="Coconut" width="640" height="640" loading="lazy"></button><figcaption>Coconut</figcaption><div class="pr"><div><span>9 PCS</span><b>5.40<small>JDs</small></b></div><div><span>18 PCS</span><b>9.75<small>JDs</small></b></div><div><span>36 PCS</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-peanut-butter.jpg" data-name="Peanut Butter"><img src="img/thumb/balls-peanut-butter.jpg" alt="Peanut Butter" width="640" height="640" loading="lazy"></button><figcaption>Peanut Butter</figcaption><div class="pr"><div><span>9 PCS</span><b>5.40<small>JDs</small></b></div><div><span>18 PCS</span><b>9.75<small>JDs</small></b></div><div><span>36 PCS</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-almond.jpg" data-name="Almond"><img src="img/thumb/balls-almond.jpg" alt="Almond" width="640" height="640" loading="lazy"></button><figcaption>Almond</figcaption><div class="pr"><div><span>9 PCS</span><b>5.40<small>JDs</small></b></div><div><span>18 PCS</span><b>9.75<small>JDs</small></b></div><div><span>36 PCS</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-mixed.jpg" data-name="Mixed"><img src="img/thumb/balls-mixed.jpg" alt="Mixed" width="640" height="640" loading="lazy"></button><figcaption>Mixed</figcaption><div class="pr"><div><span>9 PCS</span><b>5.95<small>JDs</small></b></div><div><span>18 PCS</span><b>10.85<small>JDs</small></b></div><div><span>36 PCS</span><b>19.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cheesecake">
+    <h2>Cheesecake</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cheesecake-chocolate.jpg" data-name="Chocolate"><img src="img/thumb/cheesecake-chocolate.jpg" alt="Chocolate" width="640" height="640" loading="lazy"></button><figcaption>Chocolate</figcaption><div class="pr"><div><span>1 PC</span><b>4.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-pistachio.jpg" data-name="Pistachio"><img src="img/thumb/cheesecake-pistachio.jpg" alt="Pistachio" width="640" height="640" loading="lazy"></button><figcaption>Pistachio</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-lemon.jpg" data-name="Lemon"><img src="img/thumb/cheesecake-lemon.jpg" alt="Lemon" width="640" height="640" loading="lazy"></button><figcaption>Lemon</figcaption><div class="pr"><div><span>1 PC</span><b>4.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-mixed-berry.jpg" data-name="Mixed Berry"><img src="img/thumb/cheesecake-mixed-berry.jpg" alt="Mixed Berry" width="640" height="640" loading="lazy"></button><figcaption>Mixed Berry</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cake">
+    <h2>Cake Slices</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cake-chocolate.jpg" data-name="Chocolate"><img src="img/thumb/cake-chocolate.jpg" alt="Chocolate" width="640" height="640" loading="lazy"></button><figcaption>Chocolate</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-pecan.jpg" data-name="Pecan"><img src="img/thumb/cake-pecan.jpg" alt="Pecan" width="640" height="640" loading="lazy"></button><figcaption>Pecan</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-lemon.jpg" data-name="Lemon"><img src="img/thumb/cake-lemon.jpg" alt="Lemon" width="640" height="640" loading="lazy"></button><figcaption>Lemon</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-strawberry.jpg" data-name="Strawberry"><img src="img/thumb/cake-strawberry.jpg" alt="Strawberry" width="640" height="640" loading="lazy"></button><figcaption>Strawberry</figcaption><div class="pr"><div><span>1 PC</span><b>4.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="muffin">
+    <h2>Muffins</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/muffin-chocolate-hazelnut.jpg" data-name="Chocolate Hazelnut"><img src="img/thumb/muffin-chocolate-hazelnut.jpg" alt="Chocolate Hazelnut" width="640" height="640" loading="lazy"></button><figcaption>Chocolate Hazelnut</figcaption><div class="pr"><div><span>1 PC</span><b>2.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/muffin-tiramisu.jpg" data-name="Tiramisu"><img src="img/thumb/muffin-tiramisu.jpg" alt="Tiramisu" width="640" height="640" loading="lazy"></button><figcaption>Tiramisu</figcaption><div class="pr"><div><span>1 PC</span><b>2.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/muffin-blueberry.jpg" data-name="Blueberry"><img src="img/thumb/muffin-blueberry.jpg" alt="Blueberry" width="640" height="640" loading="lazy"></button><figcaption>Blueberry</figcaption><div class="pr"><div><span>1 PC</span><b>2.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cookies">
+    <h2>Cookies</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cookie-vanilla.jpg" data-name="Vanilla"><img src="img/thumb/cookie-vanilla.jpg" alt="Vanilla" width="640" height="640" loading="lazy"></button><figcaption>Vanilla</figcaption><div class="pr"><div><span>1 PC</span><b>2.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cookie-peanut.jpg" data-name="Peanut"><img src="img/thumb/cookie-peanut.jpg" alt="Peanut" width="640" height="640" loading="lazy"></button><figcaption>Peanut</figcaption><div class="pr"><div><span>1 PC</span><b>2.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cookie-chocolate.jpg" data-name="Chocolate"><img src="img/thumb/cookie-chocolate.jpg" alt="Chocolate" width="640" height="640" loading="lazy"></button><figcaption>Chocolate</figcaption><div class="pr"><div><span>1 PC</span><b>2.25<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="tarts">
+    <h2>Mini Tarts</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/tart-chocolate-hazelnut.jpg" data-name="Chocolate Hazelnut"><img src="img/thumb/tart-chocolate-hazelnut.jpg" alt="Chocolate Hazelnut" width="640" height="640" loading="lazy"></button><figcaption>Chocolate Hazelnut</figcaption><div class="pr"><div><span>6 PCS</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-pistachio.jpg" data-name="Pistachio Butter"><img src="img/thumb/tart-pistachio.jpg" alt="Pistachio Butter" width="640" height="640" loading="lazy"></button><figcaption>Pistachio Butter</figcaption><div class="pr"><div><span>6 PCS</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-peanut-butter.jpg" data-name="Peanut Butter"><img src="img/thumb/tart-peanut-butter.jpg" alt="Peanut Butter" width="640" height="640" loading="lazy"></button><figcaption>Peanut Butter</figcaption><div class="pr"><div><span>6 PCS</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-mixed-berry.jpg" data-name="Mixed Berry Jam"><img src="img/thumb/tart-mixed-berry.jpg" alt="Mixed Berry Jam" width="640" height="640" loading="lazy"></button><figcaption>Mixed Berry Jam</figcaption><div class="pr"><div><span>6 PCS</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-strawberry.jpg" data-name="Strawberry Jam"><img src="img/thumb/tart-strawberry.jpg" alt="Strawberry Jam" width="640" height="640" loading="lazy"></button><figcaption>Strawberry Jam</figcaption><div class="pr"><div><span>6 PCS</span><b>3.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="eastern">
+    <h2>Eastern Sweets</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/east-hareeseh.jpg" data-name="Hareeseh"><img src="img/thumb/east-hareeseh.jpg" alt="Hareeseh" width="640" height="640" loading="lazy"></button><figcaption>Hareeseh</figcaption><div class="pr"><div><span>1 PC</span><b>3.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-halawet-el-jibn.jpg" data-name="Halawet El Jibn (mini)"><img src="img/thumb/east-halawet-el-jibn.jpg" alt="Halawet El Jibn (mini)" width="640" height="640" loading="lazy"></button><figcaption>Halawet El Jibn (mini)</figcaption><div class="pr"><div><span>5 PCS</span><b>4.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-pistachio.jpg" data-name="Pistachio Maamoul"><img src="img/thumb/east-maamoul-pistachio.jpg" alt="Pistachio Maamoul" width="640" height="640" loading="lazy"></button><figcaption>Pistachio Maamoul</figcaption><div class="pr"><div><span>12 PCS</span><b>6.50<small>JDs</small></b></div><div><span>24 PCS</span><b>13.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-walnut.jpg" data-name="Walnut Maamoul"><img src="img/thumb/east-maamoul-walnut.jpg" alt="Walnut Maamoul" width="640" height="640" loading="lazy"></button><figcaption>Walnut Maamoul</figcaption><div class="pr"><div><span>12 PCS</span><b>5.75<small>JDs</small></b></div><div><span>24 PCS</span><b>11.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-date.jpg" data-name="Date Maamoul"><img src="img/thumb/east-maamoul-date.jpg" alt="Date Maamoul" width="640" height="640" loading="lazy"></button><figcaption>Date Maamoul</figcaption><div class="pr"><div><span>14 PCS</span><b>5.00<small>JDs</small></b></div><div><span>28 PCS</span><b>10.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-assorted.jpg" data-name="Assorted Maamoul"><img src="img/thumb/east-maamoul-assorted.jpg" alt="Assorted Maamoul" width="640" height="640" loading="lazy"></button><figcaption>Assorted Maamoul</figcaption><div class="pr"><div><span>12 PCS</span><b>5.75<small>JDs</small></b></div><div><span>24 PCS</span><b>11.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-ghraybeh.jpg" data-name="Ghraybeh"><img src="img/thumb/east-ghraybeh.jpg" alt="Ghraybeh" width="640" height="640" loading="lazy"></button><figcaption>Ghraybeh</figcaption><div class="pr"><div><span>24 PCS</span><b>6.50<small>JDs</small></b></div><div><span>48 PCS</span><b>13.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-barazek.jpg" data-name="Barazek"><img src="img/thumb/east-barazek.jpg" alt="Barazek" width="640" height="640" loading="lazy"></button><figcaption>Barazek</figcaption><div class="pr"><div><span>10 PCS</span><b>6.25<small>JDs</small></b></div><div><span>20 PCS</span><b>12.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="western">
+    <h2>Western Desserts</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/west-brownies.jpg" data-name="Brownies"><img src="img/thumb/west-brownies.jpg" alt="Brownies" width="640" height="640" loading="lazy"></button><figcaption>Brownies</figcaption><div class="pr"><div><span>1 PC</span><b>3.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/west-lazy-cake.jpg" data-name="Lazy Cake"><img src="img/thumb/west-lazy-cake.jpg" alt="Lazy Cake" width="640" height="640" loading="lazy"></button><figcaption>Lazy Cake</figcaption><div class="pr"><div><span>1 PC</span><b>3.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="whole-cakes">
+    <h2>Whole Cakes <small>(order one day ahead)</small></h2>
+    <div class="sizes"><p>Sizes, any flavour</p><div class="pr"><div><span>Small (serves 4–5)</span><b>28.00<small>JDs</small></b></div><div><span>Medium (serves 8–10)</span><b>38.00<small>JDs</small></b></div><div><span>Large (serves 12–15)</span><b>48.00<small>JDs</small></b></div></div></div>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/mold-strawberry.jpg,img/full/mold-strawberry-2.jpg,img/full/mold-strawberry-3.jpg,img/full/mold-strawberry-4.jpg" data-name="Strawberry"><img src="img/thumb/mold-strawberry.jpg" alt="Strawberry" width="640" height="640" loading="lazy"><span class="many">4 photos</span></button><figcaption>Strawberry</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-lemon.jpg,img/full/mold-lemon-2.jpg,img/full/mold-lemon-3.jpg,img/full/mold-lemon-4.jpg" data-name="Lemon"><img src="img/thumb/mold-lemon.jpg" alt="Lemon" width="640" height="640" loading="lazy"><span class="many">4 photos</span></button><figcaption>Lemon</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-chocolate.jpg,img/full/mold-chocolate-2.jpg,img/full/mold-chocolate-3.jpg,img/full/mold-chocolate-4.jpg" data-name="Chocolate"><img src="img/thumb/mold-chocolate.jpg" alt="Chocolate" width="640" height="640" loading="lazy"><span class="many">4 photos</span></button><figcaption>Chocolate</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-pecan.jpg,img/full/mold-pecan-2.jpg,img/full/mold-pecan-3.jpg" data-name="Pecan"><img src="img/thumb/mold-pecan.jpg" alt="Pecan" width="640" height="640" loading="lazy"><span class="many">3 photos</span></button><figcaption>Pecan</figcaption></figure>
+    </div>
+  </section>
+  <section id="nut-butters">
+    <h2>Nut Butters</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/nut-peanut-butter.jpg" data-name="Peanut Butter"><img src="img/thumb/nut-peanut-butter.jpg" alt="Peanut Butter" width="640" height="640" loading="lazy"></button><figcaption>Peanut Butter</figcaption><div class="pr"><div><span>250 G</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-chocolate-hazelnut.jpg" data-name="Chocolate Hazelnut"><img src="img/thumb/nut-chocolate-hazelnut.jpg" alt="Chocolate Hazelnut" width="640" height="640" loading="lazy"></button><figcaption>Chocolate Hazelnut</figcaption><div class="pr"><div><span>160 G</span><b>7.00<small>JDs</small></b></div><div><span>250 G</span><b>11.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-almond.jpg" data-name="Almond Butter"><img src="img/thumb/nut-almond.jpg" alt="Almond Butter" width="640" height="640" loading="lazy"></button><figcaption>Almond Butter</figcaption><div class="pr"><div><span>160 G</span><b>6.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-pistachio.jpg" data-name="Pistachio Butter"><img src="img/thumb/nut-pistachio.jpg" alt="Pistachio Butter" width="640" height="640" loading="lazy"></button><figcaption>Pistachio Butter</figcaption><div class="pr"><div><span>160 G</span><b>8.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="bread">
+    <h2>Bread</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/bread-burger-bun.jpg" data-name="Burger Bun"><img src="img/thumb/bread-burger-bun.jpg" alt="Burger Bun" width="640" height="640" loading="lazy"></button><figcaption>Burger Bun</figcaption><div class="pr"><div><span>1 PC</span><b>1.35<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/bread-tortilla.jpg" data-name="Tortilla"><img src="img/thumb/bread-tortilla.jpg" alt="Tortilla" width="640" height="640" loading="lazy"></button><figcaption>Tortilla</figcaption><div class="pr"><div><span>1 PC</span><b>0.85<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="snacks">
+    <h2>Healthy Snacks</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cracker-plain.jpg" data-name="Plain Crackers"><img src="img/thumb/cracker-plain.jpg" alt="Plain Crackers" width="640" height="640" loading="lazy"></button><figcaption>Plain Crackers</figcaption><div class="pr"><div><span>60 G</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-zaatar.jpg" data-name="Za’atar Crackers"><img src="img/thumb/cracker-zaatar.jpg" alt="Za’atar Crackers" width="640" height="640" loading="lazy"></button><figcaption>Za’atar Crackers</figcaption><div class="pr"><div><span>60 G</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-garlic.jpg" data-name="Garlic Crackers"><img src="img/thumb/cracker-garlic.jpg" alt="Garlic Crackers" width="640" height="640" loading="lazy"></button><figcaption>Garlic Crackers</figcaption><div class="pr"><div><span>60 G</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-onion.jpg" data-name="Onion Crackers"><img src="img/thumb/cracker-onion.jpg" alt="Onion Crackers" width="640" height="640" loading="lazy"></button><figcaption>Onion Crackers</figcaption><div class="pr"><div><span>60 G</span><b>2.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="honey">
+    <h2>Natural Honey</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/honey-mountain.jpg" data-name="Mountain Honey"><img src="img/thumb/honey-mountain.jpg" alt="Mountain Honey" width="640" height="640" loading="lazy"></button><figcaption>Mountain Honey</figcaption><div class="pr"><div><span>1 KG</span><b>25.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/honey-citrus.jpg" data-name="Citrus Blossom Honey"><img src="img/thumb/honey-citrus.jpg" alt="Citrus Blossom Honey" width="640" height="640" loading="lazy"></button><figcaption>Citrus Blossom Honey</figcaption><div class="pr"><div><span>1 KG</span><b>25.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="sweetener">
+    <h2>Natural Sweetener</h2>
+    <div class="grid m2 one">
+      <figure><button type="button" data-full="img/full/monk-fruit.jpg" data-name="AZKA Monk Fruit Sweetener"><img src="img/thumb/monk-fruit.jpg" alt="AZKA Monk Fruit Sweetener" width="640" height="640" loading="lazy"></button><figcaption>AZKA Monk Fruit Sweetener</figcaption><div class="pr"><div><span>800 G</span><b>18.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
 </main>
-<div class="foot">
+<div class="end">
+<div class="band">Honestly Made</div>
 <footer>
   <a class="wa" href="https://wa.me/962798601716">Order on WhatsApp</a>
   <a class="ln" href="https://www.instagram.com/azkahealthydesserts/">Instagram</a>
+  <a class="ln pdf" href="pdf/azka-menu-en.pdf" target="_blank" rel="noopener">Menu (PDF)</a>
 </footer>
 </div>
+<div class="lb" role="dialog" aria-modal="true">
+  <button class="x" type="button">← Back</button>
+  <button class="pv" type="button" aria-label="prev">‹</button>
+  <button class="nx" type="button" aria-label="next">›</button>
+  <img alt="">
+  <div class="cap"></div>
+  <div class="cnt"></div>
+</div>
+<script>
+(() => {
+  const pick = document.querySelector('.pick'), menu = document.querySelector('.menu');
+  const setMenu = open => { menu.classList.toggle('open', open); pick.setAttribute('aria-expanded', open); };
+  pick.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.querySelector('.top').addEventListener('click', () => setMenu(true));
+})();
+(() => {
+  const lb = document.querySelector('.lb'), im = lb.querySelector('img'), cap = lb.querySelector('.cap'), cnt = lb.querySelector('.cnt');
+  let list = [], i = 0;
+  const show = () => { const t = list[i]; im.src = t.src; im.alt = t.name; cap.textContent = t.name; cnt.textContent = document.dir === 'rtl' ? (i + 1) + ' من ' + list.length : (i + 1) + ' of ' + list.length; };
+  document.querySelectorAll('[data-full]').forEach(t => t.addEventListener('click', () => {
+    list = []; let start = 0;
+    t.closest('section').querySelectorAll('[data-full]').forEach(b => { if (b === t) start = list.length; b.dataset.full.split(',').forEach(src => list.push({ src, name: b.dataset.name })); });
+    i = start; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; history.pushState({ lb: 1 }, '');
+  }));
+  const hide = () => { lb.classList.remove('open'); document.body.style.overflow = ''; im.src = ''; };
+  const close = () => { if (history.state && history.state.lb) history.back(); else hide(); };
+  window.addEventListener('popstate', () => { if (lb.classList.contains('open')) hide(); });
+  const go = d => { i = (i + d + list.length) % list.length; show(); };
+  lb.querySelector('.x').onclick = close; lb.querySelector('.pv').onclick = () => go(-1); lb.querySelector('.nx').onclick = () => go(1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  const rtl = document.dir === 'rtl'; let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go((dx < 0) !== rtl ? 1 : -1); });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(rtl ? 1 : -1); if (e.key === 'ArrowRight') go(rtl ? -1 : 1); });
+})();
+</script>
 </body>
 </html>

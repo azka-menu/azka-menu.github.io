@@ -4,48 +4,305 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو أزكى | AZKA</title>
-<meta name="description" content="منيو أزكى 2026: حلويات صحية فاخرة، عمّان">
-<meta property="og:title" content="منيو أزكى">
-<meta property="og:description" content="منيو أزكى 2026: حلويات صحية فاخرة، عمّان">
-<meta property="og:image" content="https://azka-menu.github.io/img/ar/1.png">
 <meta name="theme-color" content="#082100">
 <link rel="icon" href="img/symbol.svg" type="image/svg+xml">
 <style>
-  html { background: #082100; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: #FFFFFF; }
-  header, footer { background: #082100; }
-  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
-  header img { height: 22px; display: block; }
+  :root { --lime: #14C800; --lime-l: #2ECE1C; --seam: #48D439; --pine: #082100; --pine-2: #0f3305; --white: #FFFFFF; }
+  * { box-sizing: border-box; }
+  html { background: var(--pine); }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--pine); }
+  header .word { height: 22px; display: block; }
   .lang { display: flex; border: 1px solid rgba(255,255,255,.7); border-radius: 20px; overflow: hidden; }
-  header a { color: #FFFFFF; text-decoration: none; font-size: 15px; padding: 6px 16px; }
-  header a.on { background: #FFFFFF; color: #082100; font-weight: 600; }
-  main { max-width: 560px; margin: 0 auto; display: grid; gap: 10px; background: #082100; padding: 10px 0; }
-  main img { display: block; width: 100%; height: auto; }
-  footer { padding: 24px 18px 32px; display: grid; gap: 12px; max-width: 560px; margin: 0 auto; }
-  footer a { display: block; text-align: center; text-decoration: none; font-size: 17px; padding: 14px; border-radius: 28px; }
-  .wa { background: #14C800; color: #FFFFFF; font-weight: 600; }
-  .ln { color: #FFFFFF; border: 1px solid rgba(255,255,255,.6); }
-  .foot { background: #082100; }
+  .lang a { color: var(--white); text-decoration: none; font-size: 15px; padding: 6px 16px; }
+  .lang a.on { background: var(--white); color: var(--pine); font-weight: 600; }
+  /* cover: the identity stripes (11 equal bands, light at both edges) with a plain band carrying AZKA, as on the menu cover */
+  .cover { position: relative; height: 64vh; min-height: 380px; max-height: 620px; overflow: hidden;
+           background-color: var(--lime-l);
+           background-image: linear-gradient(90deg, var(--lime-l) 0 9.09%, var(--lime) 9.09% 18.18%, var(--lime-l) 18.18% 27.27%, var(--lime) 27.27% 36.36%, var(--lime-l) 36.36% 45.45%, var(--lime) 45.45% 54.54%, var(--lime-l) 54.54% 63.63%, var(--lime) 63.63% 72.72%, var(--lime-l) 72.72% 81.81%, var(--lime) 81.81% 90.9%, var(--lime-l) 90.9% 100%); }
+  .cover .sym { position: absolute; top: 22px; inset-inline-start: 20px; width: 40px; height: auto; }
+  .cover .band { position: absolute; left: 0; right: 0; top: 30%; height: 36%; background: var(--lime); box-shadow: 0 6px 14px rgba(8,33,0,.28);
+                 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .cover .band .word { width: 62%; max-width: 330px; height: auto; display: block; }
+  .cover .band p { margin: 0; font-size: 18px; letter-spacing: .5px; }
+  .cover .hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 13px; opacity: .9; }
+  main { max-width: 900px; margin: 0 auto; padding: 0 14px 34px; }
+  html { scroll-behavior: smooth; }
+  section, #choose { scroll-margin-top: 58px; }
+  section { padding-top: 30px; }
+  /* owner 2/12: the calmer title (white, with a thin Lime line under it), not a Lime band */
+  h2 { margin: 0 0 6px; font-size: 26px; font-weight: 500; }
+  h2::after { content: ''; display: block; height: 2px; width: 48px; background: var(--lime); margin-top: 8px; }
+  h2 { margin-bottom: 16px; }
+  section { padding-top: 34px; }
+  /* choose a category: one box like a search field; tapping it drops the list of categories, one per row */
+  #choose { padding: 26px 0 6px; position: relative; }
+  .pick { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 18px;
+          background: var(--white); color: var(--pine); border-radius: 14px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .pick .arr { font-size: 14px; transition: transform .2s; }
+  .pick[aria-expanded="true"] .arr { transform: rotate(180deg); }
+  .menu { display: none; margin-top: 8px; background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .menu.open { display: block; }
+  .menu a { display: block; padding: 14px 18px; color: var(--pine); text-decoration: none; font-size: 16px; border-top: 1px solid #e6ebe4; }
+  .menu a:first-child { border-top: 0; }
+  .menu a:active { background: #eaf9e6; }
+  header .tools { display: flex; gap: 8px; align-items: center; }
+  .top { color: var(--white); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 20px; background: var(--lime); font-weight: 600; white-space: nowrap; }
+  .hero { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; margin-bottom: 16px; cursor: zoom-in; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 22px 14px; } }
+  .grid.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 700px) { .grid.c2 { grid-template-columns: repeat(4, 1fr); } }
+  figure { margin: 0; }
+  figure button { all: unset; display: block; width: 100%; cursor: zoom-in; position: relative; }
+  .many { position: absolute; bottom: 8px; inset-inline-end: 8px; background: rgba(8,33,0,.78); font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--pine-2); }
+  figcaption { font-size: 14px; font-weight: 500; text-align: center; margin-top: 8px; line-height: 1.3; }
+  footer { max-width: 900px; margin: 0 auto; padding: 8px 14px 38px; display: grid; gap: 12px; }
+  footer a { display: block; text-align: center; text-decoration: none; font-size: 17px; padding: 14px; border-radius: 28px; color: var(--white); }
+  .wa { background: var(--lime); font-weight: 600; }
+  .ln { border: 1px solid rgba(255,255,255,.6); }
+  /* tap to enlarge */
+  .lb { position: fixed; inset: 0; z-index: 20; background: rgba(8,33,0,.97); display: none; flex-direction: column; align-items: center; justify-content: center; touch-action: pan-y; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; }
+  .lb .cap { margin-top: 14px; font-size: 18px; font-weight: 500; text-align: center; }
+  .lb .cnt { margin-top: 4px; font-size: 13px; opacity: .7; }
+  .lb button { position: absolute; background: none; border: 0; color: var(--white); font-size: 34px; line-height: 1; padding: 14px; cursor: pointer; }
+  .lb .x { top: 10px; inset-inline-start: 10px; font-size: 16px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; }
+  .lb .pv { top: 50%; transform: translateY(-50%); inset-inline-start: 0; }
+  .lb .nx { top: 50%; transform: translateY(-50%); inset-inline-end: 0; }
+
+  .grid.m2 { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+  @media (min-width: 700px) { .grid.m2 { grid-template-columns: repeat(4, 1fr); } }
+  .grid.m2.one { grid-template-columns: minmax(0, 1fr); max-width: 260px; margin: 0 auto; }
+  figcaption { font-size: 16px; margin-top: 10px; }
+  h2 small { font-size: 14px; font-weight: 400; opacity: .8; margin-inline-start: 6px; }
+  /* owner 2/12: a little closer than edge to edge (not centred tight): the size and price pull in slightly, still in columns */
+  .pr { margin: 8px auto 0; width: 84%; display: grid; gap: 2px; }
+  /* owner 2/12: size at one edge and its price at the other, so the prices line up in a column (tried centred: he preferred this) */
+  .pr div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .pr div:last-child { border-bottom: 0; }
+  .pr span { opacity: .8; }
+  .pr b { font-weight: 600; direction: ltr; white-space: nowrap; }
+  .pr b small { font-weight: 400; font-size: 11px; opacity: .8; margin-inline-start: 3px; }
+  .sizes { margin: 0 0 18px; padding: 10px 14px; border: 1px solid rgba(20,200,0,.45); border-radius: 12px; }
+  .sizes p { margin: 0 0 6px; font-size: 13.5px; opacity: .85; }
+  .sizes .pr { margin: 0; width: auto; }
+  .sizes .pr div { justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.12); padding: 3px 0; }
+  .sizes .pr div:last-child { border-bottom: 0; }
+  .sizes .pr div span::after { content: none; }
+  .pdf { border: 1px solid rgba(255,255,255,.6); }
+  .end { margin-top: 40px; padding: 44px 0 40px; background-color: var(--lime-l);
+         background-image: linear-gradient(90deg, var(--lime-l) 0 9.09%, var(--lime) 9.09% 18.18%, var(--lime-l) 18.18% 27.27%, var(--lime) 27.27% 36.36%, var(--lime-l) 36.36% 45.45%, var(--lime) 45.45% 54.54%, var(--lime-l) 54.54% 63.63%, var(--lime) 63.63% 72.72%, var(--lime-l) 72.72% 81.81%, var(--lime) 81.81% 90.9%, var(--lime-l) 90.9% 100%); }
+  .end .band { background: var(--lime); box-shadow: 0 6px 14px rgba(8,33,0,.28); padding: 34px 16px; text-align: center; font-size: 32px; font-weight: 500; margin-bottom: 30px; }
+  .end footer { padding: 0 18px; }
+  /* owner 2/12: the three buttons white with bold green words (green = brand Lime shade #0D8500 so it reads on white) */
+  .end footer a, .end footer a.wa, .end footer a.ln { background: var(--white); color: #0D8500; font-weight: 700; border: 0; box-shadow: 0 3px 8px rgba(8,33,0,.18); }
 </style>
 </head>
 <body>
 <header>
-  <img src="img/azka.svg" alt="AZKA">
-  <nav class="lang"><a href="./" class="on">عربي</a><a href="en.html">English</a></nav>
+  <img class="word" src="img/azka.svg" alt="AZKA">
+  <div class="tools"><a class="top" href="#choose">الأصناف ↑</a><nav class="lang"><a href="./" class="on">عربي</a><a href="en.html">English</a></nav></div>
 </header>
+<div class="cover">
+  <img class="sym" src="img/symbol.svg" alt="">
+  <div class="band"><img class="word" src="img/azka.svg" alt="AZKA"><p>المنيو</p></div>
+  <div class="hint">انزل لتحت ↓</div>
+</div>
 <main>
-    <img src="img/ar/1.png" alt="الغلاف" width="1124" height="2383">
-    <img src="img/ar/2.png" alt="كرات الشوكولاتة والتشيز كيك والكيك والمفن والكوكيز" width="1124" height="2383" loading="lazy">
-    <img src="img/ar/3.png" alt="ميني تارت والحلويات الشرقية والغربية وقوالب الكيك" width="1124" height="2383" loading="lazy">
-    <img src="img/ar/4.png" alt="زبدة المكسرات والمخبوزات والسناكات الصحية" width="1124" height="2383" loading="lazy">
-    <img src="img/ar/5.png" alt="العسل الطبيعي والمحليات الطبيعية" width="1124" height="2383" loading="lazy">
-    <img src="img/ar/6.png" alt="صُنع بصدق" width="1124" height="2383" loading="lazy">
+  <div id="choose">
+    <button class="pick" type="button" aria-expanded="false" aria-controls="cats"><span>اختار الصنف</span><span class="arr">▼</span></button>
+    <nav class="menu" id="cats">
+      <a href="#balls">كرات الشوكولاتة</a>
+      <a href="#cheesecake">تشيز كيك</a>
+      <a href="#cake">قطع الكيك</a>
+      <a href="#muffin">مفن</a>
+      <a href="#cookies">كوكيز</a>
+      <a href="#tarts">ميني تارت</a>
+      <a href="#eastern">حلويات شرقية</a>
+      <a href="#western">حلويات غربية</a>
+      <a href="#whole-cakes">قوالب الكيك</a>
+      <a href="#nut-butters">زبدة المكسرات</a>
+      <a href="#bread">مخبوزات</a>
+      <a href="#snacks">سناكات صحية</a>
+      <a href="#honey">عسل طبيعي</a>
+      <a href="#sweetener">محليات طبيعية</a>
+    </nav>
+  </div>
+  <section id="balls">
+    <h2>كرات الشوكولاتة</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/balls-pistachio.jpg" data-name="الفستق الحلبي"><img src="img/thumb/balls-pistachio.jpg" alt="الفستق الحلبي" width="640" height="640" loading="lazy"></button><figcaption>الفستق الحلبي</figcaption><div class="pr"><div><span>9 حبات</span><b>5.95<small>JDs</small></b></div><div><span>18 حبة</span><b>10.85<small>JDs</small></b></div><div><span>36 حبة</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-hazelnut.jpg" data-name="البندق"><img src="img/thumb/balls-hazelnut.jpg" alt="البندق" width="640" height="640" loading="lazy"></button><figcaption>البندق</figcaption><div class="pr"><div><span>9 حبات</span><b>5.95<small>JDs</small></b></div><div><span>18 حبة</span><b>10.85<small>JDs</small></b></div><div><span>36 حبة</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-pecan.jpg" data-name="البيكان"><img src="img/thumb/balls-pecan.jpg" alt="البيكان" width="640" height="640" loading="lazy"></button><figcaption>البيكان</figcaption><div class="pr"><div><span>9 حبات</span><b>5.95<small>JDs</small></b></div><div><span>18 حبة</span><b>10.85<small>JDs</small></b></div><div><span>36 حبة</span><b>19.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-double-chocolate.jpg" data-name="دبل تشوكلت"><img src="img/thumb/balls-double-chocolate.jpg" alt="دبل تشوكلت" width="640" height="640" loading="lazy"></button><figcaption>دبل تشوكلت</figcaption><div class="pr"><div><span>9 حبات</span><b>5.40<small>JDs</small></b></div><div><span>18 حبة</span><b>9.75<small>JDs</small></b></div><div><span>36 حبة</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-coconut.jpg" data-name="جوز الهند"><img src="img/thumb/balls-coconut.jpg" alt="جوز الهند" width="640" height="640" loading="lazy"></button><figcaption>جوز الهند</figcaption><div class="pr"><div><span>9 حبات</span><b>5.40<small>JDs</small></b></div><div><span>18 حبة</span><b>9.75<small>JDs</small></b></div><div><span>36 حبة</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-peanut-butter.jpg" data-name="الفول السوداني"><img src="img/thumb/balls-peanut-butter.jpg" alt="الفول السوداني" width="640" height="640" loading="lazy"></button><figcaption>الفول السوداني</figcaption><div class="pr"><div><span>9 حبات</span><b>5.40<small>JDs</small></b></div><div><span>18 حبة</span><b>9.75<small>JDs</small></b></div><div><span>36 حبة</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-almond.jpg" data-name="اللوز"><img src="img/thumb/balls-almond.jpg" alt="اللوز" width="640" height="640" loading="lazy"></button><figcaption>اللوز</figcaption><div class="pr"><div><span>9 حبات</span><b>5.40<small>JDs</small></b></div><div><span>18 حبة</span><b>9.75<small>JDs</small></b></div><div><span>36 حبة</span><b>17.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/balls-mixed.jpg" data-name="مشكّلة"><img src="img/thumb/balls-mixed.jpg" alt="مشكّلة" width="640" height="640" loading="lazy"></button><figcaption>مشكّلة</figcaption><div class="pr"><div><span>9 حبات</span><b>5.95<small>JDs</small></b></div><div><span>18 حبة</span><b>10.85<small>JDs</small></b></div><div><span>36 حبة</span><b>19.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cheesecake">
+    <h2>تشيز كيك</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cheesecake-chocolate.jpg" data-name="الشوكولاتة"><img src="img/thumb/cheesecake-chocolate.jpg" alt="الشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>الشوكولاتة</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-pistachio.jpg" data-name="الفستق الحلبي"><img src="img/thumb/cheesecake-pistachio.jpg" alt="الفستق الحلبي" width="640" height="640" loading="lazy"></button><figcaption>الفستق الحلبي</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-lemon.jpg" data-name="الليمون"><img src="img/thumb/cheesecake-lemon.jpg" alt="الليمون" width="640" height="640" loading="lazy"></button><figcaption>الليمون</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cheesecake-mixed-berry.jpg" data-name="التوت المشكّل"><img src="img/thumb/cheesecake-mixed-berry.jpg" alt="التوت المشكّل" width="640" height="640" loading="lazy"></button><figcaption>التوت المشكّل</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cake">
+    <h2>قطع الكيك</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cake-chocolate.jpg" data-name="الشوكولاتة"><img src="img/thumb/cake-chocolate.jpg" alt="الشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>الشوكولاتة</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-pecan.jpg" data-name="البيكان"><img src="img/thumb/cake-pecan.jpg" alt="البيكان" width="640" height="640" loading="lazy"></button><figcaption>البيكان</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-lemon.jpg" data-name="الليمون"><img src="img/thumb/cake-lemon.jpg" alt="الليمون" width="640" height="640" loading="lazy"></button><figcaption>الليمون</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cake-strawberry.jpg" data-name="الفراولة"><img src="img/thumb/cake-strawberry.jpg" alt="الفراولة" width="640" height="640" loading="lazy"></button><figcaption>الفراولة</figcaption><div class="pr"><div><span>1 قطعة</span><b>4.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="muffin">
+    <h2>مفن</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/muffin-chocolate-hazelnut.jpg" data-name="البندق بالشوكولاتة"><img src="img/thumb/muffin-chocolate-hazelnut.jpg" alt="البندق بالشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>البندق بالشوكولاتة</figcaption><div class="pr"><div><span>1 حبة</span><b>2.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/muffin-tiramisu.jpg" data-name="التيراميسو"><img src="img/thumb/muffin-tiramisu.jpg" alt="التيراميسو" width="640" height="640" loading="lazy"></button><figcaption>التيراميسو</figcaption><div class="pr"><div><span>1 حبة</span><b>2.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/muffin-blueberry.jpg" data-name="البلوبيري"><img src="img/thumb/muffin-blueberry.jpg" alt="البلوبيري" width="640" height="640" loading="lazy"></button><figcaption>البلوبيري</figcaption><div class="pr"><div><span>1 حبة</span><b>2.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="cookies">
+    <h2>كوكيز</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cookie-vanilla.jpg" data-name="الفانيلا"><img src="img/thumb/cookie-vanilla.jpg" alt="الفانيلا" width="640" height="640" loading="lazy"></button><figcaption>الفانيلا</figcaption><div class="pr"><div><span>1 حبة</span><b>2.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cookie-peanut.jpg" data-name="الفول السوداني"><img src="img/thumb/cookie-peanut.jpg" alt="الفول السوداني" width="640" height="640" loading="lazy"></button><figcaption>الفول السوداني</figcaption><div class="pr"><div><span>1 حبة</span><b>2.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cookie-chocolate.jpg" data-name="الشوكولاتة"><img src="img/thumb/cookie-chocolate.jpg" alt="الشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>الشوكولاتة</figcaption><div class="pr"><div><span>1 حبة</span><b>2.25<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="tarts">
+    <h2>ميني تارت</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/tart-chocolate-hazelnut.jpg" data-name="زبدة البندق بالشوكولاتة"><img src="img/thumb/tart-chocolate-hazelnut.jpg" alt="زبدة البندق بالشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>زبدة البندق بالشوكولاتة</figcaption><div class="pr"><div><span>6 قطع</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-pistachio.jpg" data-name="زبدة الفستق الحلبي"><img src="img/thumb/tart-pistachio.jpg" alt="زبدة الفستق الحلبي" width="640" height="640" loading="lazy"></button><figcaption>زبدة الفستق الحلبي</figcaption><div class="pr"><div><span>6 قطع</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-peanut-butter.jpg" data-name="زبدة الفول السوداني"><img src="img/thumb/tart-peanut-butter.jpg" alt="زبدة الفول السوداني" width="640" height="640" loading="lazy"></button><figcaption>زبدة الفول السوداني</figcaption><div class="pr"><div><span>6 قطع</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-mixed-berry.jpg" data-name="مربى التوت المشكّل"><img src="img/thumb/tart-mixed-berry.jpg" alt="مربى التوت المشكّل" width="640" height="640" loading="lazy"></button><figcaption>مربى التوت المشكّل</figcaption><div class="pr"><div><span>6 قطع</span><b>3.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/tart-strawberry.jpg" data-name="مربى الفراولة"><img src="img/thumb/tart-strawberry.jpg" alt="مربى الفراولة" width="640" height="640" loading="lazy"></button><figcaption>مربى الفراولة</figcaption><div class="pr"><div><span>6 قطع</span><b>3.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="eastern">
+    <h2>حلويات شرقية</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/east-hareeseh.jpg" data-name="هريسة"><img src="img/thumb/east-hareeseh.jpg" alt="هريسة" width="640" height="640" loading="lazy"></button><figcaption>هريسة</figcaption><div class="pr"><div><span>1 حبة</span><b>3.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-halawet-el-jibn.jpg" data-name="حلاوة الجبن (ميني)"><img src="img/thumb/east-halawet-el-jibn.jpg" alt="حلاوة الجبن (ميني)" width="640" height="640" loading="lazy"></button><figcaption>حلاوة الجبن (ميني)</figcaption><div class="pr"><div><span>5 حبات</span><b>4.25<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-pistachio.jpg" data-name="معمول الفستق الحلبي"><img src="img/thumb/east-maamoul-pistachio.jpg" alt="معمول الفستق الحلبي" width="640" height="640" loading="lazy"></button><figcaption>معمول الفستق الحلبي</figcaption><div class="pr"><div><span>12 حبة</span><b>6.50<small>JDs</small></b></div><div><span>24 حبة</span><b>13.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-walnut.jpg" data-name="معمول الجوز"><img src="img/thumb/east-maamoul-walnut.jpg" alt="معمول الجوز" width="640" height="640" loading="lazy"></button><figcaption>معمول الجوز</figcaption><div class="pr"><div><span>12 حبة</span><b>5.75<small>JDs</small></b></div><div><span>24 حبة</span><b>11.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-date.jpg" data-name="معمول التمر"><img src="img/thumb/east-maamoul-date.jpg" alt="معمول التمر" width="640" height="640" loading="lazy"></button><figcaption>معمول التمر</figcaption><div class="pr"><div><span>14 حبة</span><b>5.00<small>JDs</small></b></div><div><span>28 حبة</span><b>10.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-maamoul-assorted.jpg" data-name="معمول مشكّل"><img src="img/thumb/east-maamoul-assorted.jpg" alt="معمول مشكّل" width="640" height="640" loading="lazy"></button><figcaption>معمول مشكّل</figcaption><div class="pr"><div><span>12 حبة</span><b>5.75<small>JDs</small></b></div><div><span>24 حبة</span><b>11.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-ghraybeh.jpg" data-name="غريبة"><img src="img/thumb/east-ghraybeh.jpg" alt="غريبة" width="640" height="640" loading="lazy"></button><figcaption>غريبة</figcaption><div class="pr"><div><span>24 حبة</span><b>6.50<small>JDs</small></b></div><div><span>48 حبة</span><b>13.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/east-barazek.jpg" data-name="برازق"><img src="img/thumb/east-barazek.jpg" alt="برازق" width="640" height="640" loading="lazy"></button><figcaption>برازق</figcaption><div class="pr"><div><span>10 حبات</span><b>6.25<small>JDs</small></b></div><div><span>20 حبة</span><b>12.50<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="western">
+    <h2>حلويات غربية</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/west-brownies.jpg" data-name="البراونيز"><img src="img/thumb/west-brownies.jpg" alt="البراونيز" width="640" height="640" loading="lazy"></button><figcaption>البراونيز</figcaption><div class="pr"><div><span>1 قطعة</span><b>3.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/west-lazy-cake.jpg" data-name="الليزي كيك"><img src="img/thumb/west-lazy-cake.jpg" alt="الليزي كيك" width="640" height="640" loading="lazy"></button><figcaption>الليزي كيك</figcaption><div class="pr"><div><span>1 قطعة</span><b>3.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="whole-cakes">
+    <h2>قوالب الكيك <small>(بطلب مسبق قبل يوم)</small></h2>
+    <div class="sizes"><p>الأحجام لكل النكهات</p><div class="pr"><div><span>صغير (4–5 أشخاص)</span><b>28.00<small>JDs</small></b></div><div><span>وسط (8–10 أشخاص)</span><b>38.00<small>JDs</small></b></div><div><span>كبير (12–15 شخص)</span><b>48.00<small>JDs</small></b></div></div></div>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/mold-strawberry.jpg,img/full/mold-strawberry-2.jpg,img/full/mold-strawberry-3.jpg,img/full/mold-strawberry-4.jpg" data-name="الفراولة"><img src="img/thumb/mold-strawberry.jpg" alt="الفراولة" width="640" height="640" loading="lazy"><span class="many">4 صور</span></button><figcaption>الفراولة</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-lemon.jpg,img/full/mold-lemon-2.jpg,img/full/mold-lemon-3.jpg,img/full/mold-lemon-4.jpg" data-name="الليمون"><img src="img/thumb/mold-lemon.jpg" alt="الليمون" width="640" height="640" loading="lazy"><span class="many">4 صور</span></button><figcaption>الليمون</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-chocolate.jpg,img/full/mold-chocolate-2.jpg,img/full/mold-chocolate-3.jpg,img/full/mold-chocolate-4.jpg" data-name="الشوكولاتة"><img src="img/thumb/mold-chocolate.jpg" alt="الشوكولاتة" width="640" height="640" loading="lazy"><span class="many">4 صور</span></button><figcaption>الشوكولاتة</figcaption></figure>
+      <figure><button type="button" data-full="img/full/mold-pecan.jpg,img/full/mold-pecan-2.jpg,img/full/mold-pecan-3.jpg" data-name="البيكان"><img src="img/thumb/mold-pecan.jpg" alt="البيكان" width="640" height="640" loading="lazy"><span class="many">3 صور</span></button><figcaption>البيكان</figcaption></figure>
+    </div>
+  </section>
+  <section id="nut-butters">
+    <h2>زبدة المكسرات</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/nut-peanut-butter.jpg" data-name="الفول السوداني"><img src="img/thumb/nut-peanut-butter.jpg" alt="الفول السوداني" width="640" height="640" loading="lazy"></button><figcaption>الفول السوداني</figcaption><div class="pr"><div><span>250 غ</span><b>4.50<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-chocolate-hazelnut.jpg" data-name="البندق بالشوكولاتة"><img src="img/thumb/nut-chocolate-hazelnut.jpg" alt="البندق بالشوكولاتة" width="640" height="640" loading="lazy"></button><figcaption>البندق بالشوكولاتة</figcaption><div class="pr"><div><span>160 غ</span><b>7.00<small>JDs</small></b></div><div><span>250 غ</span><b>11.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-almond.jpg" data-name="اللوز"><img src="img/thumb/nut-almond.jpg" alt="اللوز" width="640" height="640" loading="lazy"></button><figcaption>اللوز</figcaption><div class="pr"><div><span>160 غ</span><b>6.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/nut-pistachio.jpg" data-name="الفستق الحلبي"><img src="img/thumb/nut-pistachio.jpg" alt="الفستق الحلبي" width="640" height="640" loading="lazy"></button><figcaption>الفستق الحلبي</figcaption><div class="pr"><div><span>160 غ</span><b>8.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="bread">
+    <h2>مخبوزات</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/bread-burger-bun.jpg" data-name="خبز البرغر"><img src="img/thumb/bread-burger-bun.jpg" alt="خبز البرغر" width="640" height="640" loading="lazy"></button><figcaption>خبز البرغر</figcaption><div class="pr"><div><span>1 قطعة</span><b>1.35<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/bread-tortilla.jpg" data-name="خبز التورتيلا"><img src="img/thumb/bread-tortilla.jpg" alt="خبز التورتيلا" width="640" height="640" loading="lazy"></button><figcaption>خبز التورتيلا</figcaption><div class="pr"><div><span>1 قطعة</span><b>0.85<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="snacks">
+    <h2>سناكات صحية</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/cracker-plain.jpg" data-name="كراكرز سادة"><img src="img/thumb/cracker-plain.jpg" alt="كراكرز سادة" width="640" height="640" loading="lazy"></button><figcaption>كراكرز سادة</figcaption><div class="pr"><div><span>60 غ</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-zaatar.jpg" data-name="كراكرز بالزعتر"><img src="img/thumb/cracker-zaatar.jpg" alt="كراكرز بالزعتر" width="640" height="640" loading="lazy"></button><figcaption>كراكرز بالزعتر</figcaption><div class="pr"><div><span>60 غ</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-garlic.jpg" data-name="كراكرز بالثوم"><img src="img/thumb/cracker-garlic.jpg" alt="كراكرز بالثوم" width="640" height="640" loading="lazy"></button><figcaption>كراكرز بالثوم</figcaption><div class="pr"><div><span>60 غ</span><b>2.75<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/cracker-onion.jpg" data-name="كراكرز بالبصل"><img src="img/thumb/cracker-onion.jpg" alt="كراكرز بالبصل" width="640" height="640" loading="lazy"></button><figcaption>كراكرز بالبصل</figcaption><div class="pr"><div><span>60 غ</span><b>2.75<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="honey">
+    <h2>عسل طبيعي</h2>
+    <div class="grid m2">
+      <figure><button type="button" data-full="img/full/honey-mountain.jpg" data-name="العسل الجبلي"><img src="img/thumb/honey-mountain.jpg" alt="العسل الجبلي" width="640" height="640" loading="lazy"></button><figcaption>العسل الجبلي</figcaption><div class="pr"><div><span>1 كغ</span><b>25.00<small>JDs</small></b></div></div></figure>
+      <figure><button type="button" data-full="img/full/honey-citrus.jpg" data-name="عسل الحمضيات"><img src="img/thumb/honey-citrus.jpg" alt="عسل الحمضيات" width="640" height="640" loading="lazy"></button><figcaption>عسل الحمضيات</figcaption><div class="pr"><div><span>1 كغ</span><b>25.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
+  <section id="sweetener">
+    <h2>محليات طبيعية</h2>
+    <div class="grid m2 one">
+      <figure><button type="button" data-full="img/full/monk-fruit.jpg" data-name="محلي أزكى مونك فروت"><img src="img/thumb/monk-fruit.jpg" alt="محلي أزكى مونك فروت" width="640" height="640" loading="lazy"></button><figcaption>محلي أزكى مونك فروت</figcaption><div class="pr"><div><span>800 غ</span><b>18.00<small>JDs</small></b></div></div></figure>
+    </div>
+  </section>
 </main>
-<div class="foot">
+<div class="end">
+<div class="band">صُنع بصدق</div>
 <footer>
   <a class="wa" href="https://wa.me/962798601716">للطلب على واتساب</a>
   <a class="ln" href="https://www.instagram.com/azkahealthydesserts/">إنستغرام</a>
+  <a class="ln pdf" href="pdf/azka-menu-ar.pdf" target="_blank" rel="noopener">المنيو PDF</a>
 </footer>
 </div>
+<div class="lb" role="dialog" aria-modal="true">
+  <button class="x" type="button">→ رجوع</button>
+  <button class="pv" type="button" aria-label="prev">‹</button>
+  <button class="nx" type="button" aria-label="next">›</button>
+  <img alt="">
+  <div class="cap"></div>
+  <div class="cnt"></div>
+</div>
+<script>
+(() => {
+  const pick = document.querySelector('.pick'), menu = document.querySelector('.menu');
+  const setMenu = open => { menu.classList.toggle('open', open); pick.setAttribute('aria-expanded', open); };
+  pick.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.querySelector('.top').addEventListener('click', () => setMenu(true));
+})();
+(() => {
+  const lb = document.querySelector('.lb'), im = lb.querySelector('img'), cap = lb.querySelector('.cap'), cnt = lb.querySelector('.cnt');
+  let list = [], i = 0;
+  const show = () => { const t = list[i]; im.src = t.src; im.alt = t.name; cap.textContent = t.name; cnt.textContent = document.dir === 'rtl' ? (i + 1) + ' من ' + list.length : (i + 1) + ' of ' + list.length; };
+  document.querySelectorAll('[data-full]').forEach(t => t.addEventListener('click', () => {
+    list = []; let start = 0;
+    t.closest('section').querySelectorAll('[data-full]').forEach(b => { if (b === t) start = list.length; b.dataset.full.split(',').forEach(src => list.push({ src, name: b.dataset.name })); });
+    i = start; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; history.pushState({ lb: 1 }, '');
+  }));
+  const hide = () => { lb.classList.remove('open'); document.body.style.overflow = ''; im.src = ''; };
+  const close = () => { if (history.state && history.state.lb) history.back(); else hide(); };
+  window.addEventListener('popstate', () => { if (lb.classList.contains('open')) hide(); });
+  const go = d => { i = (i + d + list.length) % list.length; show(); };
+  lb.querySelector('.x').onclick = close; lb.querySelector('.pv').onclick = () => go(-1); lb.querySelector('.nx').onclick = () => go(1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  const rtl = document.dir === 'rtl'; let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go((dx < 0) !== rtl ? 1 : -1); });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(rtl ? 1 : -1); if (e.key === 'ArrowRight') go(rtl ? -1 : 1); });
+})();
+</script>
 </body>
 </html>
